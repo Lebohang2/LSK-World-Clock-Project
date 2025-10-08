@@ -18,6 +18,26 @@ function updateTimes() {
     "h:mm:ss [<small>]A[</small>]"
   );
 }
+function changeCity(event) {
+  let cityTimezoneElement = event.target.value;
+  let cityNames = cityTimezoneElement.replace("_", " ").split("/")[1];
+  let cityTimezone = moment().tz(cityTimezoneElement);
+  let citiesElement = document.querySelector("#cities");
+  citiesElement.innerHTML = `
+         <div class="city">
+          <div>
+            <h2>${cityNames}</h2>
+            <div class="date">${cityTimezone.format("MMMM Do YYYY")}</div>
+          </div>
+          <div class="time">${cityTimezone.format(
+            "h:mm:ss"
+          )} <small>${cityTimezone.format("A")}</small></div>
+        </div>
+        `;
+}
 
 updateTimes();
 setInterval(updateTimes, 1000);
+
+let collectionCityElement = document.querySelector("#collection-city");
+collectionCityElement.addEventListener("change", changeCity);
