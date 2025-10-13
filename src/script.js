@@ -27,6 +27,9 @@ function updateTimes() {
 
 function changeCity(event) {
   let cityTimezoneElement = event.target.value;
+  if (cityTimezoneElement === "current location") {
+    cityTimezoneElement = moment.tz.guess();
+  }
 
   let cityNames = cityTimezoneElement.split("/")[1].replace("_", " ");
   let cityTimezone = moment().tz(cityTimezoneElement);
