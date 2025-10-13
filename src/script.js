@@ -45,6 +45,7 @@ function changeCity(event) {
         <small>${cityTimezone.format("A")}</small>
       </div>
     </div>
+    <a href="index.html">Show all the cities</a>
   `;
 }
 
